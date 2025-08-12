@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Link Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-link { display: block; margin: 10px 0; padding: 10px; background: #007bff; color: white; text-decoration: none; text-align: center; }
+        .test-link:hover { background: #0056b3; }
+        .result { margin: 10px 0; padding: 10px; background: #f8f9fa; border: 1px solid #dee2e6; }
+    </style>
+</head>
+<body>
+    <h1>Simple Link Test</h1>
+    <p>Click these links to test navigation:</p>
+    
+    <a href="index.php" class="test-link">Test Homepage (index.php)</a>
+    <a href="register.php" class="test-link">Test Registration (register.php)</a>
+    <a href="login.php" class="test-link">Test Login (login.php)</a>
+    <a href="debug.php" class="test-link">Test Debug (debug.php)</a>
+    <a href="link_test.php" class="test-link">Test Links (link_test.php)</a>
+    
+    <div id="result" class="result">
+        Click any link above to test navigation...
+    </div>
+    
+    <script>
+        // Track link clicks
+        document.querySelectorAll('.test-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const result = document.getElementById('result');
+                result.innerHTML = `Clicking link to: ${this.href}<br>If this page doesn't load, there's an issue with the file.`;
+                
+                // Let the link work normally
+                return true;
+            });
+        });
+        
+        // Check current location
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Current URL:', window.location.href);
+            console.log('Current hostname:', window.location.hostname);
+        });
+    </script>
+</body>
+</html>
